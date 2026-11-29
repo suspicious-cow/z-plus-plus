@@ -1,6 +1,7 @@
 name: Release
 
-# Push a tag like v0.2.0 to build both architectures and publish a GitHub release.
+# Push a tag like v0.2.0 to build both architectures, build and test the setup exe, and
+# publish a GitHub release with the setup exe and the two zips.
 on:
   push:
     tags: ["v*"]
@@ -56,16 +57,66 @@ jobs:
           path: zpp-*.zip
           if-no-files-found: error
 
-  release:
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exe-${{ matrix.arch }}
+          path: target/${{ matrix.target }}/release/zpp.exe
+          if-no-files-found: error
+
+  installer:
     needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: exe-*
+          path: exes
+
+      - name: Build setup exe
+        shell: pwsh
+        run: |
+          $iscc = (& ./scripts/get-inno-setup.ps1 | Select-Object -Last 1)
+          ./scripts/build-installer.ps1 -Iscc $iscc -ExeX64 exes/exe-x64/zpp.exe -ExeArm64 exes/exe-arm64/zpp.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zpp-setup
+          path: target/installer/zpp-*-setup.exe
+          if-no-files-found: error
+
+  installer-test:
+    needs: installer
+    name: install (${{ matrix.runner }}, ${{ matrix.mode }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        runner: [windows-latest, windows-11-arm]
+        mode: [user, all]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: zpp-setup
+          path: setup
+
+      - name: Install, check, uninstall
+        shell: pwsh
+        run: ./scripts/test-installer.ps1 -Setup (Get-ChildItem setup/zpp-*-setup.exe).FullName -Mode ${{ matrix.mode }}
+
+  release:
+    needs: installer-test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
+          pattern: zpp-*
           path: dist
           merge-multiple: true
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" dist/*.zip --repo "${{ github.repository }}" --title "z++ ${{ github.ref_name }}" --generate-notes
+        run: gh release create "${{ github.ref_name }}" dist/*.zip dist/*-setup.exe --repo "${{ github.repository }}" --title "z++ ${{ github.ref_name }}" --generate-notes

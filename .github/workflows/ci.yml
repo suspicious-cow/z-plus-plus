@@ -54,3 +54,47 @@ jobs:
           name: zpp-${{ matrix.target }}
           path: target/${{ matrix.target }}/release/zpp.exe
           if-no-files-found: error
+
+  installer:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: zpp-*-pc-windows-msvc
+          path: exes
+
+      - name: Build setup exe
+        shell: pwsh
+        run: |
+          $iscc = (& ./scripts/get-inno-setup.ps1 | Select-Object -Last 1)
+          ./scripts/build-installer.ps1 -Iscc $iscc -ExeX64 exes/zpp-x86_64-pc-windows-msvc/zpp.exe -ExeArm64 exes/zpp-aarch64-pc-windows-msvc/zpp.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zpp-setup
+          path: target/installer/zpp-*-setup.exe
+          if-no-files-found: error
+
+  installer-test:
+    needs: installer
+    name: install (${{ matrix.runner }}, ${{ matrix.mode }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, windows-11-arm]
+        mode: [user, all]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: zpp-setup
+          path: setup
+
+      - name: Install, check, uninstall
+        shell: pwsh
+        run: ./scripts/test-installer.ps1 -Setup (Get-ChildItem setup/zpp-*-setup.exe).FullName -Mode ${{ matrix.mode }}

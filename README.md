@@ -4,7 +4,7 @@ A small, fast plain text editor for Windows, written in Rust. It runs natively o
 
 ![z++ with the Dark theme](docs/screenshots/dark.png)
 
-z++ is one exe. There is no installer and no runtime to install. It talks to the Win32 API directly and edits text with [Scintilla](https://www.scintilla.org), the editing component Notepad++ uses, compiled into the exe. It opens fast and stays small.
+z++ is one exe with no runtime to install, and a setup that installs it in a few clicks. It talks to the Win32 API directly and edits text with [Scintilla](https://www.scintilla.org), the editing component Notepad++ uses, compiled into the exe. It opens fast and stays small.
 
 The project is early. See [CHANGELOG.md](CHANGELOG.md) for what has landed.
 
@@ -38,15 +38,13 @@ The project is early. See [CHANGELOG.md](CHANGELOG.md) for what has landed.
 
 ## Download
 
-Get the latest build from the [Releases page](https://github.com/suspicious-cow/z-plus-plus/releases/latest). Pick `arm64` for Windows on Arm or `x64` for Intel and AMD PCs, unzip it, and run `zpp.exe`. You can run `zpp.exe` straight from the folder, or install it for your user account (no admin rights):
+Get `zpp-<version>-setup.exe` from the [Releases page](https://github.com/suspicious-cow/z-plus-plus/releases/latest) and run it. One setup covers both kinds of 64-bit Windows PC: it installs the native Arm64 build on Windows on Arm and the x64 build on Intel and AMD PCs. It asks whether to install for you only (no admin rights, `%LOCALAPPDATA%\Programs\z++`) or for all users (Program Files). For a silent install, run it with `/VERYSILENT /CURRENTUSER` or `/VERYSILENT /ALLUSERS`.
 
-```
-pwsh -File install.ps1
-```
+Setup adds a Start menu shortcut, `zpp` in Win+R, and an entry in Settings > Apps that removes everything it added (your settings stay). You can choose whether to add "Edit with z++" to the right-click menu, make z++ the default for file types that have no default app yet, and add a desktop shortcut. z++ is registered for the 91 file types that Windows Notepad and Notepad++ open.
 
-The installer copies z++ to `%LOCALAPPDATA%\Programs\z++` and adds a Start menu shortcut, `zpp` in Win+R, "Edit with z++" on the right-click menu, and an entry in Settings > Apps for removing it. It registers z++ for the 91 file types that Windows Notepad and Notepad++ open, and makes z++ the default for any of them that has no default app yet. Windows 11 doesn't let an app take over a type that already has a default, such as `.txt` from Notepad, so switch those in Settings > Apps > Default apps: search for z++ there and pick it for each type. When another app can also open a type, Windows asks once the first time you open one; choose z++ and "Always". From a source checkout, run `pwsh -File scripts\install.ps1` after building.
+If you'd rather not install anything, the `arm64` and `x64` zips on the same page hold `zpp.exe`, which runs straight from the folder. Each zip also has `install.ps1`, which does a per-user install from PowerShell 7 (`pwsh -File install.ps1`). Windows 11 doesn't let an app take over a type that already has a default, such as `.txt` from Notepad, so switch those in Settings > Apps > Default apps: search for z++ there and pick it for each type. When another app can also open a type, Windows asks once the first time you open one; choose z++ and "Always". From a source checkout, run `pwsh -File scripts\install.ps1` after building, or build the setup exe with `scripts\build-installer.ps1` (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)).
 
-The exe is not code-signed yet, so Windows SmartScreen may warn the first time you run it.
+The setup and the exe are not code-signed yet, so Windows SmartScreen may warn the first time you run them: choose More info, then Run anyway.
 
 ## Command line, git and coding agents
 
