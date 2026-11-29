@@ -481,17 +481,10 @@ pub unsafe fn update_status() {
     statusbar::set(statusbar::Info {
         position,
         message: statusbar::message(),
-        zoom: format!("{}%", zoom_percent(edit)),
+        size: crate::fonts::size_label(app(|a| a.size.get())),
         line_endings: file::line_ending_label(format).to_string(),
         encoding: file::encoding_label(format.encoding).to_string(),
     });
-}
-
-/// Ctrl+wheel zoom adds points to the font size; shown as a percentage of the chosen size.
-unsafe fn zoom_percent(edit: HWND) -> isize {
-    let tenths = app(|a| a.size.get()).max(1) as isize;
-    let zoomed = (tenths + editor::zoom_points(edit) * 10).max(0);
-    (zoomed * 100 + tenths / 2) / tenths
 }
 
 /// File > Open: one or more files, each in its own tab.

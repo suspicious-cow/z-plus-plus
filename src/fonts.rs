@@ -115,6 +115,42 @@ pub fn clamp_size(tenths: u32) -> u32 {
     tenths.clamp(MIN_SIZE_TENTHS, MAX_SIZE_TENTHS)
 }
 
+/// The font size after Scintilla zoomed by `points` (Ctrl+wheel adds or removes a point a notch).
+pub fn size_after_zoom(tenths: u32, points: isize) -> u32 {
+    let zoomed = tenths as isize + points * SIZE_STEP_TENTHS as isize;
+    clamp_size(zoomed.max(0) as u32)
+}
+
+/// The size as the status bar shows it: "11 pt", or "10.5 pt" for a size between points.
+pub fn size_label(tenths: u32) -> String {
+    if tenths.is_multiple_of(10) {
+        format!("{} pt", tenths / 10)
+    } else {
+        format!("{}.{} pt", tenths / 10, tenths % 10)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn zoom_turns_into_font_size_and_stays_in_range() {
+        assert_eq!(size_after_zoom(110, 2), 130);
+        assert_eq!(size_after_zoom(110, -3), 80);
+        assert_eq!(size_after_zoom(105, 1), 115);
+        assert_eq!(size_after_zoom(MIN_SIZE_TENTHS, -5), MIN_SIZE_TENTHS);
+        assert_eq!(size_after_zoom(MAX_SIZE_TENTHS, 3), MAX_SIZE_TENTHS);
+        assert_eq!(size_after_zoom(110, -200), MIN_SIZE_TENTHS);
+    }
+
+    #[test]
+    fn size_label_in_points() {
+        assert_eq!(size_label(110), "11 pt");
+        assert_eq!(size_label(105), "10.5 pt");
+    }
+}
+
 /// All bundled font licenses as one text, for Help > Font Licenses.
 pub fn licenses_text() -> String {
     let mut out = String::from("Fonts bundled with z++ and their licenses.\r\n");

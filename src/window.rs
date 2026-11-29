@@ -582,6 +582,13 @@ unsafe fn on_notify(lparam: LPARAM) {
         }
         sci::SCN_STYLENEEDED => docs::restyle_if_rendered(hdr.hwndFrom),
         sci::SCN_ZOOM => {
+            // Ctrl+wheel zooms one tab only and is lost on exit, so it becomes the font size,
+            // which every tab uses and z++ remembers.
+            let points = editor::zoom_points(hdr.hwndFrom);
+            if points != 0 {
+                editor::clear_zoom(hdr.hwndFrom);
+                set_size(fonts::size_after_zoom(app(|a| a.size.get()), points));
+            }
             docs::fit_margin(hdr.hwndFrom);
             if is_active {
                 docs::update_status();
@@ -1160,6 +1167,7 @@ unsafe fn set_face(face: String) {
 unsafe fn set_size(tenths: u32) {
     app(|a| a.size.set(fonts::clamp_size(tenths)));
     apply_look();
+    save_prefs();
 }
 
 /// The system font dialog, for any installed font. Bundled fonts are in the Font menu instead,

@@ -25,7 +25,7 @@ The project is early. See [CHANGELOG.md](CHANGELOG.md) for what has landed.
   ![Rendered Markdown](docs/screenshots/rendered-markdown.png)
 - Line numbers (View > Line Numbers).
 - Find, Find Next and Previous, Replace and Replace All (one undo step), and Go to Line. Find and Replace can match case, whole words, or a regular expression (ECMAScript syntax), and a replacement can use the groups the expression captured as `\1` to `\9`.
-- A status bar with line and column, the selection size, zoom, line endings and encoding. Click the encoding or line endings to change them; Format > Encoding and Format > Line Endings do the same.
+- A status bar with line and column, the selection size, font size, line endings and encoding. Click the encoding or line endings to change them; Format > Encoding and Format > Line Endings do the same.
 - Files keep their encoding (UTF-8, UTF-8 with BOM, UTF-16 LE or ANSI) and their LF line endings unless you change them. z++ refuses to open a file it could not save back unchanged, such as a binary file, instead of damaging it.
 - 32 color themes, including all 22 that ship with Notepad++, plus your own text and background colors for the editor (View > Editor Text Color and Editor Background Color), which leave the toolbar, tabs, and menus in Light or Dark. Point at a theme in View > Theme or in the toolbar's theme list and the whole window shows it right away; move off it or press Escape to go back. Dark themes also darken the title bar, menus and scroll bars.
 - 11 open-licensed monospace fonts built into the exe, the usual Windows monospace fonts, and any font installed on the machine.
@@ -94,7 +94,7 @@ z++ also keeps up while an agent edits your files:
 | Find next, previous | F3, Shift+F3 |
 | Find in Files | Ctrl+Shift+F |
 | Go to line | Ctrl+G |
-| Bigger, smaller, reset font size | Ctrl+=, Ctrl+-, Ctrl+0 |
+| Bigger, smaller, reset font size (kept for every tab and next time) | Ctrl+=, Ctrl+- or Ctrl+wheel, Ctrl+0 |
 | Word wrap | Alt+Z |
 | Rendered Markdown on or off | Ctrl+Shift+M |
 | Switch between your last light and dark theme | Ctrl+Shift+D |

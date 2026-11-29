@@ -348,6 +348,10 @@ pub unsafe fn zoom_points(edit: HWND) -> isize {
     send(edit, SCI_GETZOOM, 0, 0)
 }
 
+pub unsafe fn clear_zoom(edit: HWND) {
+    send(edit, SCI_SETZOOM, 0, 0);
+}
+
 /// A regular expression Scintilla could not compile.
 #[derive(Debug, PartialEq, Eq)]
 pub struct BadPattern;

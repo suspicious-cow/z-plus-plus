@@ -1,5 +1,5 @@
 //! The status bar under the editor: caret position and selection on the left, a short message,
-//! and zoom, line endings and encoding on the right. Clicking the encoding or line endings posts
+//! and font size, line endings and encoding on the right. Clicking the encoding or line endings posts
 //! WM_APP_STATUS_CLICK with the part in wparam, so the main window can offer a conversion menu.
 
 use std::cell::{Cell, RefCell};
@@ -34,7 +34,8 @@ const DIM_MIX: u32 = 70;
 pub struct Info {
     pub position: String,
     pub message: String,
-    pub zoom: String,
+    /// The font size, which Ctrl+wheel and Ctrl+= / Ctrl+- change.
+    pub size: String,
     pub line_endings: String,
     pub encoding: String,
 }
@@ -196,12 +197,12 @@ unsafe fn paint(hwnd: HWND) {
             themes::mix(colors.bg, colors.fg, LINE_MIX),
         );
         let dim = themes::mix(colors.bg, colors.fg, DIM_MIX);
-        // Right side, laid out from the right edge: encoding, line endings, zoom.
+        // Right side, laid out from the right edge: encoding, line endings, font size.
         let mut right = rc.right - s(GAP);
         let segments = [
             (&info.encoding, Some(PART_ENCODING)),
             (&info.line_endings, Some(PART_LINE_ENDINGS)),
-            (&info.zoom, None),
+            (&info.size, None),
         ];
         for (text, part) in segments {
             let w = gdi::measure(font, text) + s(PAD) * 2;
