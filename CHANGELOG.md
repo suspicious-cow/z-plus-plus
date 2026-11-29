@@ -4,8 +4,11 @@ Notable changes to z++. The format follows [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
 ### Fixed
 
+- Ctrl+wheel zoomed only the tab under the pointer and was forgotten when z++ closed. It now changes the font size, like Ctrl+= and Ctrl+-: every tab uses it, z++ keeps it until you change it (Ctrl+0 goes back to 11 pt), and the status bar shows it in points where it showed a zoom percentage.
 - The "changed on disk" dialog could open off screen while z++ was minimized, leaving z++ disabled behind it and looking frozen. The dialog now waits until z++ is restored and in front, centers on the z++ window (nudged only to stay on its monitor), and comes to the front. It is short, with two large buttons: Reload (the default, Enter) and Keep current, or Reload (lose my edits) and Keep mine (the default) when the tab has unsaved edits. A long file name is shortened so the buttons always show. Message boxes also restore a minimized z++ first.
 - Picking a text or background color colored the whole window, toolbar, tabs, and status bar included. Those colors (now View > Editor Text Color and Editor Background Color, the Custom theme) change only the editor; the window keeps Light or Dark to match.
 
@@ -57,10 +60,6 @@ Notable changes to z++. The format follows [Keep a Changelog](https://keepachang
 
 ### Added
 
-- A mini toolbar over mouse selections, like Word's, that never takes focus. Markdown: Bold, Italic, Underline, Strikethrough, Code, Link (`[text](url)` with `url` selected), Heading, List, and Quote. Other files: Cut, Copy, UPPERCASE, lowercase. Typing, keyboard selection, scrolling, switching tabs, or moving the pointer away hides it.
-- Toolbar icons are colored by group (file, undo, clipboard, find, format, view), each checked for 4.5:1 contrast on every theme; Green Screen and High Contrast stay one color.
-- Bold, Italic, and Underline for Markdown files: Format menu, B, I, and U buttons in the toolbar's Font group, and Ctrl+B, Ctrl+I, Ctrl+U. They wrap the selection (or the word at the caret) in `**`, `*`, or `<u>...</u>` (Markdown has no underline), toggle off when pressed again, and nest bold with italic as `***`. Each is one undo step. In other files the buttons and menu items are dimmed, and only the Ctrl+U key keeps lowercasing.
-- Tab control: drag a tab to move it; Ctrl+click and Shift+click select several tabs and a drag moves them together. Right-click a tab for Close (Close N Tabs for a selection), Close Others, and Close Tabs to the Right; unsaved tabs still ask, and Cancel stops the rest. Ctrl+Shift+PgUp and Ctrl+Shift+PgDn (View > Move Tab Left, Right) move the selected tabs one place. The saved session follows the new order.
 - 13 color themes and a Custom theme with your own text and background colors.
 - Ctrl+Shift+D switches between the last light and dark theme you used.
 - 11 open-licensed monospace fonts built into the exe, a Font menu with the common Windows monospace fonts, and the Windows font dialog for any installed font.
@@ -73,14 +72,11 @@ Notable changes to z++. The format follows [Keep a Changelog](https://keepachang
 
 ### Added
 
-- A mini toolbar over mouse selections, like Word's, that never takes focus. Markdown: Bold, Italic, Underline, Strikethrough, Code, Link (`[text](url)` with `url` selected), Heading, List, and Quote. Other files: Cut, Copy, UPPERCASE, lowercase. Typing, keyboard selection, scrolling, switching tabs, or moving the pointer away hides it.
-- Toolbar icons are colored by group (file, undo, clipboard, find, format, view), each checked for 4.5:1 contrast on every theme; Green Screen and High Contrast stay one color.
-- Bold, Italic, and Underline for Markdown files: Format menu, B, I, and U buttons in the toolbar's Font group, and Ctrl+B, Ctrl+I, Ctrl+U. They wrap the selection (or the word at the caret) in `**`, `*`, or `<u>...</u>` (Markdown has no underline), toggle off when pressed again, and nest bold with italic as `***`. Each is one undo step. In other files the buttons and menu items are dimmed, and only the Ctrl+U key keeps lowercasing.
-- Tab control: drag a tab to move it; Ctrl+click and Shift+click select several tabs and a drag moves them together. Right-click a tab for Close (Close N Tabs for a selection), Close Others, and Close Tabs to the Right; unsaved tabs still ask, and Cancel stops the rest. Ctrl+Shift+PgUp and Ctrl+Shift+PgDn (View > Move Tab Left, Right) move the selected tabs one place. The saved session follows the new order.
 - First version: New, Open, Save, Save As, undo, redo and clipboard commands, word wrap, and a light and dark mode.
 - Native builds for Windows ARM64 and x64 with a statically linked C runtime.
 - Keeps UTF-8, UTF-8 BOM, UTF-16 LE and ANSI encodings and LF line endings, and refuses files it could not save back unchanged.
 
-[Unreleased]: https://github.com/suspicious-cow/z-plus-plus/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/suspicious-cow/z-plus-plus/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/suspicious-cow/z-plus-plus/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/suspicious-cow/z-plus-plus/releases/tag/v0.2.0
 [0.1.0]: https://github.com/suspicious-cow/z-plus-plus/commit/c7655e2
