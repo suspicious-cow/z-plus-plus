@@ -4,6 +4,10 @@ Notable changes to z++. The format follows [Keep a Changelog](https://keepachang
 
 ## [Unreleased]
 
+### Added
+
+- MSIX packages for x64 and Windows on Arm and an msixbundle, built by `scripts/build-msix.ps1`, ready for the Microsoft Store. The package registers z++ for the same text file types as the setup exe, except `.bat`, `.cmd`, and `.hta`, which Windows doesn't let packaged apps claim. It also adds `zpp` as a command in terminals. CI signs the bundle with a throwaway certificate, installs it on x64 and Arm64, checks it, and removes it.
+
 ## [0.3.0] - 2026-11-29
 
 ### Fixed

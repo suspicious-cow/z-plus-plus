@@ -3,3 +3,5 @@
 /memory/
 # Real documents used by the round-trip tests; private, never committed.
 /tests/fixtures/private/
+# Notes from other agents; local only.
+/inbox/

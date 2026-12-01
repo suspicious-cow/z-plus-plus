@@ -78,6 +78,47 @@ jobs:
           path: target/installer/zpp-*-setup.exe
           if-no-files-found: error
 
+  msix:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: zpp-*-pc-windows-msvc
+          path: exes
+
+      - name: Build MSIX packages and bundle
+        shell: pwsh
+        run: ./scripts/build-msix.ps1 -ExeX64 exes/zpp-x86_64-pc-windows-msvc/zpp.exe -ExeArm64 exes/zpp-aarch64-pc-windows-msvc/zpp.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zpp-msix
+          path: target/msix/zpp-*.msix*
+          if-no-files-found: error
+
+  msix-test:
+    needs: msix
+    name: msix install (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, windows-11-arm]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: zpp-msix
+          path: msix
+
+      - name: Sign with a test certificate, install, check, remove
+        shell: pwsh
+        run: ./scripts/test-msix.ps1 -Bundle (Get-ChildItem msix/zpp-*.msixbundle).FullName
+
   installer-test:
     needs: installer
     name: install (${{ matrix.runner }}, ${{ matrix.mode }})
